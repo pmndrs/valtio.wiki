@@ -6,6 +6,17 @@ This is to try describing the high level abstraction of valtio.
 
 
 
+valtio has two kinds of proxies, for write and read. We intentionally separate them for hooks and concurrent react.
+
+`proxy()` creates a proxy object to detect mutation, aka `set` handler.
+`snapshot()` creates an immutable object from the proxy object.
+`useSnapshot()` wraps the snapshot object again with another proxy (with `proxy-compare`) to detect property access, aka `get` handler.
+
+both kinds of proxies create nested proxies on demand.
+
+
+
+
 ---
 
 Suggestion notes:
