@@ -1,22 +1,36 @@
-# How valtio works
+Ref: https://github.com/pmndrs/valtio/issues/171
 
-This is to try describing the high level abstraction of valtio.
+This is to describe the high level abstraction of valtio.
 
-## 
-
-
-##
+## TODO
 
 
-##
+## TODO
 
 
+
+
+## Unorganized Notes
+
+### two kinds of proxies
 
 valtio has two kinds of proxies, for write and read. We intentionally separate them for hooks and concurrent react.
 
 `proxy()` creates a proxy object to detect mutation, "proxy for write"
 `snapshot()` creates an immutable object from the proxy object
 `useSnapshot()` wraps the snapshot object again with another proxy (with `proxy-compare`) to detect property access, "proxy for read"
+
+### snapshot creation is optimized
+
+```js
+const state = proxy({ a: { aa: 1 }, b: { bb: 2 } })
+const snap1 = snapshot(state)
+console.log(snap1) // ---> { a: { aa: 1 }, b: { bb: 2 } }
+++state.a.aa
+const snap2 = snapshot(state)
+console.log(snap2) // ---> { a: { aa: 2 }, b: { bb: 2 } }
+snap1.b === snap2.b // this is `true`, it doesn't create a new snapshot because no properties are changed.
+```
 
 
 
