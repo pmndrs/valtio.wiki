@@ -4,7 +4,9 @@ This is to describe the high level abstraction of valtio.
 
 ## Articles
 
-## `proxy()` by examples
+## By examples
+
+### `proxy()` by examples
 
 ```js
 import { proxy, subscribe } from 'valtio'
@@ -32,7 +34,7 @@ s1.x = s1
 s1.a += 1 // s1 is changed!
 ```
 
-## `snapshot()` by examples
+### `snapshot()` by examples
 
 ```js
 import { proxy, snapshot } from 'valtio'
@@ -59,7 +61,7 @@ s7 !== s8 // is true because a is different
 s7.obj === s8.obj // is true because obj is not changed
 ```
 
-## `useSnapshot()` by examples
+### `useSnapshot()` by examples
 
 
 
