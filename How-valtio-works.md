@@ -2,6 +2,8 @@ Ref: https://github.com/pmndrs/valtio/issues/171
 
 This is to describe the high level abstraction of valtio.
 
+## Articles
+
 ## `proxy()` by examples
 
 ```js
@@ -32,6 +34,30 @@ s1.a += 1 // s1 is changed!
 
 ## `snapshot()` by examples
 
+```js
+import { proxy, snapshot } from 'valtio'
+
+const p = proxy({})
+const s1 = snapshot(p) // is {} but not wrapped by a proxy
+const s2 = snapshot(p)
+s1 === s2 // is true because p wasn't changed
+p.a = 1 // mutate the proxy
+const s3 = snapshot(p) // is { a: 1 }
+p.a = 1 // mutation bails out and proxy is not updated
+const s4 = snapshot(p)
+s3 === s4 // is still true
+p.a = 2 // mutate it
+const s5 = snapshot(p) // is { a: 2 }
+p.a = 1 // mutate it back
+const s6 = snapshot(p) // creates a new snapshot
+s3 !== s6 // is true (different snapshots, even though they are deep equal)
+p.obj = { b: 2 } // attaching a new object, which will be wrapped by a proxy
+const s7 = snapshot(p) // is { a: 1, obj: { b: 2 } }
+p.a = 2 // mutating p
+const s8 = snapshot(p) // is { a: 2, obj: { b: 2 } }
+s7 !== s8 // is true because a is different
+s7.obj === s8.obj // is true because obj is not changed
+```
 
 ## `useSnapshot()` by examples
 
@@ -80,14 +106,3 @@ some notes about promise handling:
 1. proxy can have a promise but does nothing
 2. when creating a snapshot, it will store the resolved value
 3. if it's not resolved, a special object will throw a promise/error
-
-
-
-
-
----
-
-Suggestion notes:
-1. Starting with `useSnapshot()` what proxies are created and what are their conceptual names?  Briefly, how is `useMutableSource()` source used to setup the subscription?  It looks like there are listeners on a proxy, for deep property changes, how are those stored and tracked?  What will trigger the subscription to be fired?  Be detailed here.  
-2. Walk through the flow of a property change for something non-trivial like `address.person.name = "Bob"`  Step-by-step, from the moment of the assignment, what happens?  How is the change notification queued?  Is it through a React hook?  When the change notification actually occurs, how is a re-render triggered?  Leave no stone unturned as this is a very complicated interaction.
-
