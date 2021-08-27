@@ -4,6 +4,8 @@ This is to describe the high level abstraction of valtio.
 
 ## Articles
 
+- [How Valtio Proxy State Works (Vanilla Part)](https://blog.axlight.com/posts/how-valtio-proxy-state-works-vanilla-part/)
+
 ## By examples
 
 ### `proxy()` by examples
