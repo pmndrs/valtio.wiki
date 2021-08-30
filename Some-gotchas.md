@@ -43,7 +43,7 @@ In summary, if a snapshot object (nested or not) is not accessed with any proper
 `Object.keys(state.obj)` doesn't touch any object properties, so the same as above.
 
 It's possible to use non-proxy rendering:
-```
+```js
 const [keys, setKeys] = useState([]);
 useEffect(() => {
   const callback = () => {
