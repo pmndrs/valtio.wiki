@@ -37,3 +37,21 @@ snapObj
 This is technically same as the previous one. It doesn't touch the property of `snapObj`, so it will re-render if `obj` changes.
 
 In summary, if a snapshot object (nested or not) is not accessed with any properties, it assumes the entire object is accessed, so any change inside the object will trigger re-render.
+
+# Object.keys
+
+`Object.keys(state.obj)` doesn't touch any object properties, so the same as above.
+
+It's possible to use non-proxy rendering for that specific component:
+```
+const [keys, setKeys] = useState([]);
+useEffect(() => {
+  const callback = () => {
+    const next = Object.keys(state.obj);
+    setKeys((prev) => shallowEqual(prev, next) ? prev : next);
+  }
+  const unsubscribe = subscribe(state.obj, callback);
+  callback(); // run just once
+  return unsubscribe;
+}, [])
+```
