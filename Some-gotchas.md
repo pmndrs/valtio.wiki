@@ -48,7 +48,7 @@ const [keys, setKeys] = useState([]);
 useEffect(() => {
   const callback = () => {
     const next = Object.keys(state.obj);
-    setKeys((prev) => shallowEqual(prev, next) ? prev : next);
+    setKeys((prev) => (prev.length === next.length && prev.every((k) => next.includes(k)) ? prev: next);
   }
   const unsubscribe = subscribe(state.obj, callback);
   callback(); // run just once
