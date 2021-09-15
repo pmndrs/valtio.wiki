@@ -1,5 +1,3 @@
-# How to organize actions
-
 Valtio is unopinionated about organizing actions.
 Here's some recipes to show various patterns are possible.
 
