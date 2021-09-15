@@ -1,4 +1,4 @@
-## `useSnapshot` optimize re-renders automatically
+## `useSnapshot` optimizes re-renders automatically
 
 This is the basic usage.
 
