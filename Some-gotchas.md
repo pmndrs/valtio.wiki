@@ -55,3 +55,36 @@ useEffect(() => {
   return unsubscribe;
 }, [])
 ```
+
+# Using `React.memo` with object props may result in unexpected behavior
+
+The `snap` variable returned by `useSnapshot(state)` is tracked for render optimization.
+If you pass the `snap` or some objects in `snap` to a component with `React.memo`,
+it may not work as expected because `React.memo` can skip touching object properties.
+
+Side note: [react-tracked](https://react-tracked.js.org) has a special `memo` exported as a workaround.
+
+We have two options:
+a) Do not use `React.memo`.
+b) Do not pass objects to components with `React.memo` (pass primitive values instead).
+
+```jsx
+const ChildComponent = React.memo(({
+  title, // string or any primitive values are fine.
+  description, // string or any primitive values are fine.
+  // obj, // objects should be avoided.
+}) => (
+  <div>
+    {title} - {description}
+  </div>
+))
+
+const ParentComponent = () => {
+  const snap = useSnapshot(state)
+  return (
+    <div>
+      <ChildComponent title={snap.obj.title} description={snap.obj.description} />
+    </div>
+  )
+}
+```
