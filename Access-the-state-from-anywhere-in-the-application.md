@@ -59,6 +59,7 @@ Using Yarn: `yarn add babel-plugin-module-resolver`
 5. Restart the application server
 <br />
 That's it you will now be able to do `import { state, useSnapshot, subscribe } from '@state';` from anywhere inside your application.
+
 ## Using a third party library
 You can use a third party library to create aliases and achieve the same result.
 <br />
