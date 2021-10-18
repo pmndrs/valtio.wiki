@@ -54,9 +54,8 @@ module.exports = {
 };
 ```
 4. Install the the Babel Plugin Module Resolver:
-Using NPM: `npm install babel-plugin-module-resolver`
-<br />
-Using Yarn: `yarn add babel-plugin-module-resolver`
+* Using NPM: `npm install babel-plugin-module-resolver`
+* Using Yarn: `yarn add babel-plugin-module-resolver`
 5. Restart the application server
 <br />
 That's it you will now be able to do `import { state, useSnapshot, subscribe } from '@state';` from anywhere inside your application.
