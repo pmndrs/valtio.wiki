@@ -10,7 +10,7 @@ A solution to that is using **Path Alises** which maps path to a simpler string 
 `import { state } from '@state';`
 ## Using JS Config and Babel Config
 1. Create the file `/src/state` and put the Valtio **state** into it:
-```
+```js
 import { proxy, useSnapshot, subscribe } from 'valtio'
 const state = proxy({
   foos: [],
