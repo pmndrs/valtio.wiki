@@ -20,21 +20,21 @@ const state = proxy({
 export { state, useSnapshot, subscribe }
 ```
 2. Create the file `/jsconfig.json`:
-```
+```json
 {
   "compilerOptions": {
     "baseUrl": "src",
     "paths": {
-       ...
        "@state/*": ["./state/*"],
-       ...
+       "@mypath/*": ["./my/deep/path*"],
+       "@anotherpath/*": ["./my/another/deep/path*"]
     }
   },
   "exclude": ["node_modules"]
 }
 ```
 3. Add the **Module Resolver** plugin the plugins in your `babel.config.js`:
-```
+```js
 module.exports = {
   // ...
   plugins: [
@@ -55,6 +55,7 @@ module.exports = {
 ```
 4. Install the the Babel Plugin Module Resolver:
 Using NPM: `npm install babel-plugin-module-resolver`
+<br />
 Using Yarn: `yarn add babel-plugin-module-resolver`
 5. Restart the application server
 <br />
