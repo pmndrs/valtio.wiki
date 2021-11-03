@@ -14,3 +14,5 @@ subscribe(state, () => {
 ```
 
 If you have non serializable values, attach them after deserialization and exclude them for serialization.
+
+***[valtio-persist](https://github.com/Noitidart/valtio-persist) is a library that can help with this.***
