@@ -3,6 +3,8 @@ Here's some recipes to show various patterns are possible.
 
 ## Action functions defined in module
 
+*Note* This way is preferred as it is better for code splitting.
+
 ```js
 import { proxy } from 'valtio'
 
