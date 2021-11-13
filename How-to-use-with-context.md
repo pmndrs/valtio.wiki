@@ -11,7 +11,7 @@ const MyContext = createContext()
 const MyProvider = ({ children }) => {
   const state = useRef(proxy({ count: 0 })).current
   return (
-    <MyContext value={state}>{children}</MyContext>
+    <MyContext.Provider value={state}>{children}</MyContext.Provider>
   )
 }
 
@@ -19,7 +19,7 @@ const MyCounter = () => {
   const state = useContext(MyContext)
   const snap = useSnapshot(state)
   return (
-     {snap.count} <button onClick={() => ++state.count}>+1</button>
+     <>{snap.count} <button onClick={() => ++state.count}>+1</button></>
   )
 }
 ```
