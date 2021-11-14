@@ -1,4 +1,4 @@
-## Recompute when unrelated properties change
+## Re-computes when unrelated properties change
 
 With `derive`, the computation will occur if any property of the base proxy changes. Example:
 
