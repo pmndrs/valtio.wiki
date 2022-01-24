@@ -88,3 +88,27 @@ const ParentComponent = () => {
   )
 }
 ```
+
+# When to use `state` and when to use `snap` in functional components
+
+* snap should be used in render function, every other cases state.
+* callback functions are not in the render body and therefore state must be used.
+```javascript
+const Component = () => {
+  // this is in render body
+  const handleClick = () => {
+    // this is NOT in render body
+  }
+  return (
+    <button onClick={handleClick}>button</button>
+  )
+}
+```
+* deps in useEffect should be used extracting primitive values from state const ``{ num, string, bool } = snap.watchObj`` or (not preferred) with [snap.num, snap.string, snap.bool] directly (less stable).
+* changing a state value based on other state values (without involving values like props in a component), should preferably done outside react.
+```javascript
+subscribe(state.subscribeData, async () => {
+  state.results = await load(state.someData)
+})
+```
+
