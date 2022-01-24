@@ -66,9 +66,11 @@ Side note: [react-tracked](https://react-tracked.js.org) has a special `memo` ex
 
 We have some options:
 
-a) Do not use `React.memo`.
-b) Do not pass objects to components with `React.memo` (pass primitive values instead).
-c) Pass in the proxy of that element, and then useSnapshot on that proxy
+a. Do not use `React.memo`.
+
+b. Do not pass objects to components with `React.memo` (pass primitive values instead).
+
+c. Pass in the proxy of that element, and then `useSnapshot` on that proxy.
 
 ### Example of (b)
 ```jsx
