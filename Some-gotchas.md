@@ -64,10 +64,13 @@ it may not work as expected because `React.memo` can skip touching object proper
 
 Side note: [react-tracked](https://react-tracked.js.org) has a special `memo` exported as a workaround.
 
-We have two options:
+We have some options:
+
 a) Do not use `React.memo`.
 b) Do not pass objects to components with `React.memo` (pass primitive values instead).
+c) Pass in the proxy of that element, and then useSnapshot on that proxy
 
+### Example of (b)
 ```jsx
 const ChildComponent = React.memo(({
   title, // string or any primitive values are fine.
@@ -87,6 +90,28 @@ const ParentComponent = () => {
     </div>
   )
 }
+```
+
+### Example of (c)
+
+```
+const state = proxy({ objects: [{ id: 1, label: 'foo', }, { id: 2, label: 'bar' }] });
+
+const ObjectList = React.memo(() => {
+
+  const stateSnap = useSnapshot(state);
+
+  return stateSnap.objects.map((object, index) => <Object key={object.id} objectProxy={state.objects[index]} />);
+
+}); 
+
+const Object = React.memo(({ objectProxy }) => {
+
+  const objectSnap = useSnapshot(objectProxy);
+
+  return objectSnap.bar;
+
+});
 ```
 
 # When to use `state` and when to use `snap` in functional components
