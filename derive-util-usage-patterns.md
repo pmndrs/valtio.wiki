@@ -2,7 +2,7 @@
 
 With `derive`, the computation will occur if any property of the base proxy changes. Example:
 
-```
+```javascript
 const baseProxy = proxy({
   counter1: 0,
   counter2: 0,
@@ -21,7 +21,7 @@ In this example even if `baseProxy.counter3` or `baseProxy.counter4` are changed
 
 As noted on his page, re-computation occurs when unrelated properties change. It is possible to use `get` on sub-objects. This has the benefit of not re-computing when properties of the parent object are updated. Example:
 
-```
+```javascript
 const baseProxy = proxy({
   counter1And2: {
     counter1: 0,
