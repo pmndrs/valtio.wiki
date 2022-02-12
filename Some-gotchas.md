@@ -113,7 +113,7 @@ const Component = () => {
   )
 }
 ```
-* deps in useEffect should be used extracting primitive values from state const ``{ num, string, bool } = snap.watchObj`` or (not preferred) with [snap.num, snap.string, snap.bool] directly (less stable).
+* deps in useEffect should be used extracting primitive values from snap. For example: `const { num, string, bool } = snap.watchObj`.
 * changing a state value based on other state values (without involving values like props in a component), should preferably done outside react.
 ```javascript
 subscribe(state.subscribeData, async () => {
