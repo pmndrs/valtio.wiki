@@ -5,7 +5,7 @@ Imagine that the state is put in `/src/state.js` and you are working with a file
 `import state from '../../../../state';` which can cause too much brain calculation specially if it is used in different places inside the application.
 <br />
 <br />
-A solution to that is using **Path Alises** which maps path to a simpler string and the import will look like something similar to that throughout the whole application:
+A solution to that is using **Path Aliases** which maps path to a simpler string and the import will look like something similar to that throughout the whole application:
 <br />
 `import { state } from '@state';`
 ## Using JS Config and Babel Config
