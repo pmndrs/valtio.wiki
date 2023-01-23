@@ -78,7 +78,7 @@ const ParentComponent = () => {
 
 ### Example of (c)
 
-```
+```jsx
 const state = proxy({ objects: [{ id: 1, label: 'foo', }, { id: 2, label: 'bar' }] });
 
 const ObjectList = React.memo(() => {
